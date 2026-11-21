@@ -9,7 +9,6 @@ const pricing = [
     price: '$0',
     features: [
       'Unlimited tasks',
-      'Unlimited finance',
       'Unlimited learning',
       'Basic analytics'
     ],
@@ -22,7 +21,6 @@ const pricing = [
     features: [
       'Everything in the basic plan',
       'Theme days',
-      'Budgeting',
       'Advanced analytics'
     ],
     color: 'secondary'

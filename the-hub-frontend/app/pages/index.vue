@@ -76,11 +76,6 @@ const features = [
     color: 'primary'
   },
   {
-    title: 'Finance Management',
-    description: 'Take control of your finances with budget tracking, expense monitoring, and savings goals. Visualize your financial health with insightful charts.',
-    color: 'secondary'
-  },
-  {
     title: 'Learning Management',
     description: 'Accelerate your learning with spaced repetition flashcards, structured study paths, and detailed progress analytics. Master any subject efficiently.',
     color: 'accent'

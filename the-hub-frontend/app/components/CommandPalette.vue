@@ -67,14 +67,6 @@ const allCommands = ref<Command[]>([
     action: () => router.push('/log')
   },
   {
-    id: 'nav-finance',
-    title: 'Go to Finance',
-    description: 'Navigate to financial management',
-    category: 'Navigation',
-    action: () => router.push('/finance'),
-    shortcut: 'Ctrl+5 or Ctrl+F'
-  },
-  {
     id: 'nav-settings',
     title: 'Go to Settings',
     description: 'Navigate to settings',
