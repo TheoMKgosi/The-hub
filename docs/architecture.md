@@ -16,7 +16,7 @@ The Hub is a modern full-stack productivity application built with scalability, 
 │ • Vue 3         │    │ • REST API      │    │ • User Data     │
 │ • TypeScript    │    │ • JWT Auth      │    │ • Tasks/Goals   │
 │ • PWA           │    │ • WebSocket     │    │ • Learning Data │
-│ • Pinia         │    │ • AI Integration│    │ • Finance Data  │
+│ • Pinia         │    │ • AI Integration│    │                 │
 └─────────────────┘    └─────────────────┘    └─────────────────┘
        │                       │                       │
        └───────────────────────┼───────────────────────┘
@@ -162,12 +162,6 @@ topics (topic_id, user_id, name, description, created_at, updated_at)
 decks (deck_id, user_id, topic_id, name, description, created_at, updated_at)
 cards (card_id, deck_id, question, answer, repetitions, easiness, interval, next_review, created_at, updated_at)
 
--- Finance Tables
-transactions (transaction_id, user_id, amount, description, category_id, date, type, created_at, updated_at)
-categories (category_id, user_id, name, type, color, created_at, updated_at)
-budgets (budget_id, user_id, amount, category_id, start_date, end_date, created_at, updated_at)
-income (income_id, user_id, name, amount, frequency, start_date, created_at, updated_at)
-
 -- Time Management Tables
 scheduled_tasks (schedule_id, user_id, title, description, start_time, end_time, category, created_at, updated_at)
 calendar_integrations (integration_id, user_id, provider, calendar_id, sync_enabled, created_at, updated_at)
@@ -294,7 +288,6 @@ sqlDB.SetConnMaxLifetime(time.Hour)
 ```typescript
 // Dynamic imports for route-based splitting
 const Dashboard = () => import('~/pages/dashboard.vue')
-const Finance = () => import('~/pages/finance.vue')
 ```
 
 **Asset Optimization:**
@@ -618,7 +611,7 @@ spec:
 ┌─────────────────┬─────────────────┬─────────────────┐
 │   Task Service  │  Goal Service   │ Learning Service│
 ├─────────────────┼─────────────────┼─────────────────┤
-│ Finance Service │  User Service   │  Calendar       │
+│                 │  User Service   │  Calendar       │
 │                 │                 │  Service        │
 └─────────────────┴─────────────────┴─────────────────┘
                     │

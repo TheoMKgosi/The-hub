@@ -23,7 +23,6 @@ the-hub-frontend/
 ├── app/                    # Nuxt app directory
 │   ├── assets/css/         # Global styles
 │   ├── components/         # Reusable Vue components
-│   │   ├── finance/        # Finance-related components
 │   │   ├── learning/       # Learning components
 │   │   ├── task/           # Task management components
 │   │   ├── ui/             # UI components (Button, NavLink, etc.)
@@ -43,7 +42,6 @@ the-hub-frontend/
 │   ├── pages/             # File-based routing
 │   │   ├── learning/      # Learning pages
 │   │   ├── dashboard.vue  # Main dashboard
-│   │   ├── finance.vue    # Finance page
 │   │   ├── index.vue      # Home page
 │   │   ├── login.vue      # Login page
 │   │   ├── register.vue   # Registration page
@@ -55,7 +53,6 @@ the-hub-frontend/
 │       ├── auth.ts        # Authentication store
 │       ├── cards.ts       # Flashcard store
 │       ├── decks.ts       # Deck store
-│       ├── finance.ts     # Finance store
 │       ├── goals.ts       # Goals store
 │       ├── income.ts      # Income store
 │       ├── schedule.ts    # Schedule store
@@ -114,16 +111,6 @@ Notification toast component for user feedback.
 Tab navigation component for organizing content.
 
 ### Feature Components
-
-#### Finance Components
-- **Budget.vue:** Budget management interface
-- **BudgetAlerts.vue:** Budget alert notifications
-- **BudgetAnalytics.vue:** Budget analytics and insights
-- **BudgetDashboard.vue:** Comprehensive budget dashboard
-- **BudgetExport.vue:** Budget data export functionality
-- **Category.vue:** Category management for transactions
-- **Income.vue:** Income source management
-- **Transaction.vue:** Transaction management interface
 
 #### Learning Components
 - **Explore.vue:** Learning content exploration
@@ -254,15 +241,6 @@ Goal tracking and management.
 - Progress tracking
 - Category organization
 - Achievement milestones
-
-#### Finance (`/finance`)
-Financial management dashboard.
-
-**Features:**
-- Transaction tracking
-- Budget management
-- Income monitoring
-- Financial reports
 
 #### Learning (`/learning`)
 Learning management system with advanced features.

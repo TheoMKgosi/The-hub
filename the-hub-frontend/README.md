@@ -34,7 +34,6 @@ the-hub-frontend/
 │   ├── assets/css/         # Global styles and Tailwind config
 │   ├── components/         # Reusable Vue components
 │   │   ├── ui/             # UI components (Button, NavLink, etc.)
-│   │   ├── finance/        # Finance-related components
 │   │   ├── learning/       # Learning components
 │   │   ├── task/           # Task management components
 │   │   └── shared/         # Shared components
@@ -51,7 +50,6 @@ the-hub-frontend/
 │   │   ├── index.vue       # Home page
 │   │   ├── login.vue       # Authentication
 │   │   ├── dashboard.vue   # Main dashboard
-│   │   ├── finance.vue     # Finance management
 │   │   ├── learning/       # Learning pages
 │   │   └── settings.vue    # User settings
 │   ├── plugins/            # Nuxt plugins
@@ -60,7 +58,6 @@ the-hub-frontend/
 │   │   ├── auth.ts         # Authentication store
 │   │   ├── tasks.ts        # Task management store
 │   │   ├── goals.ts        # Goal tracking store
-│   │   ├── finance.ts      # Finance store
 │   │   └── learning.ts     # Learning store
 │   ├── types/              # TypeScript type definitions
 │   └── utils/              # Utility functions

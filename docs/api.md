@@ -296,89 +296,6 @@ Quality values:
 ### GET /decks/{deckID}/cards/due
 Get cards that are due for review in a deck.
 
-## Finance Management
-
-### GET /transactions
-Get all financial transactions.
-
-**Query Parameters:**
-- `category_id` - Filter by category
-- `type` - Filter by type (income, expense)
-- `start_date` - Filter by date range
-- `end_date` - Filter by date range
-- `order_by` - Sort field (date, amount)
-- `sort` - Sort direction (asc, desc)
-
-### POST /transactions
-Create a new transaction.
-
-**Request Body:**
-```json
-{
-  "amount": 50.00,
-  "description": "Grocery shopping",
-  "category_id": 1,
-  "date": "2024-01-15T10:00:00Z",
-  "type": "expense"
-}
-```
-
-### GET /transactions/{id}
-Get a specific transaction.
-
-### PUT /transactions/{id}
-Update a transaction.
-
-### DELETE /transactions/{id}
-Delete a transaction.
-
-### GET /categories
-Get all transaction categories.
-
-### POST /categories
-Create a new category.
-
-**Request Body:**
-```json
-{
-  "name": "Groceries",
-  "type": "expense",
-  "color": "#FF5733"
-}
-```
-
-### GET /budgets
-Get all budgets.
-
-### POST /budgets
-Create a new budget.
-
-**Request Body:**
-```json
-{
-  "amount": 1500.00,
-  "category_id": 1,
-  "start_date": "2024-01-01",
-  "end_date": "2024-12-31"
-}
-```
-
-### GET /income
-Get all income sources.
-
-### POST /income
-Create a new income source.
-
-**Request Body:**
-```json
-{
-  "name": "Salary",
-  "amount": 5000.00,
-  "frequency": "monthly",
-  "start_date": "2024-01-01"
-}
-```
-
 ## Time Management
 
 ### GET /schedule
@@ -451,9 +368,6 @@ Get goal achievement statistics.
 
 ### GET /stats/learning
 Get learning progress statistics.
-
-### GET /stats/finance
-Get financial analytics.
 
 ### GET /stats/time
 Get time tracking analytics.
