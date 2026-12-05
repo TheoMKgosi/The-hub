@@ -39,8 +39,8 @@ export function useKeyboardShortcuts() {
       {
         key: '2',
         ctrl: true,
-        action: () => router.push('/plan'),
-        description: 'Go to Plan',
+        action: () => router.push('/tasks'),
+        description: 'Go to Tasks',
         category: 'Navigation'
       },
       {
@@ -55,13 +55,6 @@ export function useKeyboardShortcuts() {
         ctrl: true,
         action: () => router.push('/learning'),
         description: 'Go to Learning',
-        category: 'Navigation'
-      },
-      {
-        key: '5',
-        ctrl: true,
-        action: () => router.push('/finance'),
-        description: 'Go to Finance',
         category: 'Navigation'
       },
       {
@@ -90,8 +83,8 @@ export function useKeyboardShortcuts() {
       {
         key: 'p',
         ctrl: true,
-        action: () => router.push('/plan'),
-        description: 'Go to Plan',
+        action: () => router.push('/tasks'),
+        description: 'Go to Tasks',
         category: 'Navigation'
       },
       {
@@ -106,13 +99,6 @@ export function useKeyboardShortcuts() {
         ctrl: true,
         action: () => router.push('/learning'),
         description: 'Go to Learning',
-        category: 'Navigation'
-      },
-      {
-        key: 'f',
-        ctrl: true,
-        action: () => router.push('/finance'),
-        description: 'Go to Finance',
         category: 'Navigation'
       },
       {

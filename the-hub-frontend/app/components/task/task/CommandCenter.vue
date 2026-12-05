@@ -15,7 +15,6 @@ interface Props {
   filters: Filters
   activeFilterCount: number
   hasActiveFilters: boolean
-  viewMode: 'list' | 'planning'
   backlogView: boolean
   aiLoading: boolean
   statusItems: string[]
@@ -28,7 +27,6 @@ const props = defineProps<Props>()
 const emit = defineEmits<{
   (e: 'update:filters', patch: Partial<Filters>): void
   (e: 'clear-filters'): void
-  (e: 'toggle-view'): void
   (e: 'toggle-backlog'): void
   (e: 'run-ai-check'): void
   (e: 'open-themes'): void
@@ -37,6 +35,8 @@ const emit = defineEmits<{
 
 const taskStore = useTaskStore()
 const focusStore = useFocusSessionStore()
+// Goal data powers the priority boost in the "Next up" selection
+const goalStore = useGoalStore()
 
 // Helpers: strip the time component of a date
 const startOfDay = (date: Date) => {
@@ -88,21 +88,25 @@ const formatFocusMinutes = (minutes: number) => {
 }
 
 // --- Next task ---
+// Goal priority boost: a task linked to a higher-priority goal ranks first.
+const goalPriority = (task: Task) =>
+  goalStore.goals.find(goal => goal.goal_id === task.goal_id)?.priority ?? 0
+
 const nextTask = computed<Task | null>(() => {
   const pending = props.tasks.filter((task) => task.status === 'pending')
   if (pending.length === 0) return null
 
+  // Overdue and due-today tasks jump the queue
   const due = pending.filter((task) =>
     task.due_date && startOfDay(new Date(task.due_date)).getTime() <= todayStart.value
   )
   const pool = due.length > 0 ? due : pending
 
   return [...pool].sort((a, b) => {
+    const goalDiff = goalPriority(b) - goalPriority(a)
+    if (goalDiff !== 0) return goalDiff
     const priorityDiff = (b.priority ?? 0) - (a.priority ?? 0)
     if (priorityDiff !== 0) return priorityDiff
-    const aDue = a.due_date ? new Date(a.due_date).getTime() : Infinity
-    const bDue = b.due_date ? new Date(b.due_date).getTime() : Infinity
-    if (aDue !== bDue) return aDue - bDue
     return (a.order ?? 0) - (b.order ?? 0)
   })[0]
 })
@@ -275,9 +279,6 @@ const clearFilters = () => emit('clear-filters')
           @click="emit('run-ai-check')" />
         <ThemeDaysToggle />
         <UButton label="Themes" icon="i-lucide-palette" size="xs" variant="outline" @click="emit('open-themes')" />
-        <UButton :label="viewMode === 'planning' ? 'List' : 'Planning'"
-          :icon="viewMode === 'planning' ? 'i-lucide-list' : 'i-lucide-columns-3'" size="xs" variant="outline"
-          @click="emit('toggle-view')" />
         <UButton :label="backlogView ? 'Active' : 'Backlog'"
           :icon="backlogView ? 'i-lucide-inbox' : 'i-lucide-archive'" size="xs" variant="outline"
           :active="backlogView" @click="emit('toggle-backlog')" />

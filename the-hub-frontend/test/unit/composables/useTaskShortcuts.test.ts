@@ -17,7 +17,7 @@ const storeMock = reactive({
   undoDeleteTask: vi.fn(),
   getRecentlyDeletedTasks: vi.fn(),
 })
-const route = { path: '/plan' }
+const route = { path: '/tasks' }
 const navigateTo = vi.fn()
 const dispatchEvent = vi.fn()
 
@@ -57,7 +57,7 @@ let useTaskShortcuts: typeof import('../../../app/composables/useTaskShortcuts')
 
 beforeEach(async () => {
   vi.clearAllMocks()
-  route.path = '/plan'
+  route.path = '/tasks'
   storeMock.tasks = [makeTask('t1'), makeTask('t2'), makeTask('t3')]
   storeMock.loading = false
   // Fresh module state (selection index, pending flags, registered provider)
@@ -210,21 +210,21 @@ describe('useTaskShortcuts', () => {
       expect(consumePendingNewTask()).toBe(false)
     })
 
-    it('navigates to /plan and hands over a pending flag elsewhere', () => {
+    it('navigates to /tasks and hands over a pending flag elsewhere', () => {
       route.path = '/dashboard'
       const { newTask, consumePendingNewTask } = useTaskShortcuts()
 
       newTask()
 
       expect(dispatchEvent).not.toHaveBeenCalled()
-      expect(navigateTo).toHaveBeenCalledWith('/plan')
+      expect(navigateTo).toHaveBeenCalledWith('/tasks')
       expect(consumePendingNewTask()).toBe(true)
       expect(consumePendingNewTask()).toBe(false)
     })
   })
 
   describe('openEdit', () => {
-    it('dispatches the edit event on the plan page', () => {
+    it('dispatches the edit event on the tasks page', () => {
       const { openEdit } = useTaskShortcuts()
 
       openEdit('t2')
@@ -235,13 +235,13 @@ describe('useTaskShortcuts', () => {
       expect(navigateTo).not.toHaveBeenCalled()
     })
 
-    it('navigates to /plan with a pending task id elsewhere', () => {
+    it('navigates to /tasks with a pending task id elsewhere', () => {
       route.path = '/dashboard'
       const { openEdit, consumePendingEditTask } = useTaskShortcuts()
 
       openEdit('t3')
 
-      expect(navigateTo).toHaveBeenCalledWith('/plan')
+      expect(navigateTo).toHaveBeenCalledWith('/tasks')
       expect(consumePendingEditTask()).toBe('t3')
       expect(consumePendingEditTask()).toBeNull()
     })

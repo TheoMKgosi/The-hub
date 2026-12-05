@@ -36,11 +36,11 @@ const allCommands = ref<Command[]>([
     shortcut: 'Ctrl+1 or Ctrl+D'
   },
   {
-    id: 'nav-plan',
-    title: 'Go to Plan',
-    description: 'Navigate to task planning',
+    id: 'nav-tasks',
+    title: 'Go to Tasks',
+    description: 'Navigate to tasks, goals and schedule',
     category: 'Navigation',
-    action: () => router.push('/plan'),
+    action: () => router.push('/tasks'),
     shortcut: 'Ctrl+2 or Ctrl+P'
   },
   {

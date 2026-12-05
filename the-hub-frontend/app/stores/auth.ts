@@ -69,7 +69,7 @@ export const useAuthStore = defineStore('auth', () => {
       tokenExpiry.value = Date.now() + (response.expires_in * 1000) // Convert to milliseconds
       user.value = response.user
 
-      router.push('/dashboard')
+      router.push('/tasks')
       toast.add({
         title: 'Success',
         description: "Account created successfully!",
@@ -116,7 +116,7 @@ export const useAuthStore = defineStore('auth', () => {
           color: "success"
         })
       } else {
-        router.push('/dashboard')
+        router.push('/tasks')
         toast.add({
           title: "Success",
           description: "Welcome back!",

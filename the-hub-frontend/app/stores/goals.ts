@@ -340,6 +340,39 @@ export const useGoalStore = defineStore('goal', () => {
     }
   }
 
+  async function reorderGoalTasks(goalId: string, payload: { task_id: string, order: number }[]) {
+    const goalIndex = goals.value.findIndex(g => g.goal_id === goalId)
+    if (goalIndex === -1 || !goals.value[goalIndex].tasks) {
+      toast.add({ title: "Error", description: "Goal not found", color: "error" })
+      throw new Error("Goal not found")
+    }
+
+    const originalTasks = [...goals.value[goalIndex].tasks]
+    const newOrderMap = new Map(payload.map(p => [p.task_id, p.order]))
+
+    // Optimistically apply the new order
+    goals.value[goalIndex].tasks = goals.value[goalIndex].tasks
+      .map(t => ({ ...t, order: newOrderMap.get(t.task_id) ?? t.order }))
+      .sort((a, b) => (a.order ?? 0) - (b.order ?? 0))
+
+    try {
+      const { $api } = useNuxtApp()
+      await $api("/tasks/reorder", {
+        method: 'PUT',
+        body: JSON.stringify({ task_orders: payload })
+      })
+    } catch (err) {
+      // Revert optimistic update on error
+      goals.value[goalIndex].tasks = originalTasks
+      toast.add({
+        title: 'Goal',
+        description: err?.message || "Reordering failed",
+        color: "error"
+      })
+      throw err
+    }
+  }
+
   async function deleteGoalTask(goalId: string, taskId: string) {
     // Find the goal and task
     const goalIndex = goals.value.findIndex(g => g.goal_id === goalId)
@@ -442,6 +475,7 @@ export const useGoalStore = defineStore('goal', () => {
     fetchGoalTasks,
     addTaskToGoal,
     updateGoalTask,
+    reorderGoalTasks,
     deleteGoalTask,
     completeGoalTask,
     fetchGoalTaskRecommendations,

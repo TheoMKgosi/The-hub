@@ -410,6 +410,53 @@ describe('useGoalStore', () => {
     })
   })
 
+  describe('reorderGoalTasks', () => {
+    it('applies the new order optimistically and PUTs to /tasks/reorder', async () => {
+      const store = useGoalStore()
+      store.goals.push(goal('g1', {
+        tasks: [task('t1', { order: 0 }), task('t2', { order: 1 }), task('t3', { order: 2 })]
+      }))
+      apiMock.mockResolvedValue(undefined)
+
+      const payload = [
+        { task_id: 't1', order: 1 },
+        { task_id: 't2', order: 0 },
+        { task_id: 't3', order: 2 }
+      ]
+      await store.reorderGoalTasks('g1', payload)
+
+      expect(apiMock).toHaveBeenCalledWith('/tasks/reorder', {
+        method: 'PUT',
+        body: JSON.stringify({ task_orders: payload })
+      })
+      expect(store.goals[0].tasks.map((t: any) => t.task_id)).toEqual(['t2', 't1', 't3'])
+    })
+
+    it('throws without calling the API when the goal is unknown', async () => {
+      const store = useGoalStore()
+
+      await expect(store.reorderGoalTasks('missing', [{ task_id: 't1', order: 0 }]))
+        .rejects.toThrow('Goal not found')
+
+      expect(apiMock).not.toHaveBeenCalled()
+    })
+
+    it('reverts the optimistic order and rethrows on failure', async () => {
+      const store = useGoalStore()
+      const original = [task('t1', { order: 0 }), task('t2', { order: 1 })]
+      store.goals.push(goal('g1', { tasks: [...original] }))
+      apiMock.mockRejectedValue(new Error('server error'))
+
+      await expect(store.reorderGoalTasks('g1', [
+        { task_id: 't1', order: 1 },
+        { task_id: 't2', order: 0 }
+      ])).rejects.toThrow('server error')
+
+      expect(store.goals[0].tasks).toEqual(original)
+      expect(toastAddMock).toHaveBeenCalledWith(expect.objectContaining({ color: 'error' }))
+    })
+  })
+
   describe('deleteGoalTask', () => {
     it('removes the task optimistically and succeeds', async () => {
       const store = useGoalStore()

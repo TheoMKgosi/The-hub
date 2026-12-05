@@ -129,7 +129,7 @@ callOnce(async () => {
       <p class="text-sm text-text-light/70 dark:text-text-dark/70">
         Showing 5 of {{ taskStore.tasks.length }} tasks
       </p>
-      <UButton label="View All Tasks" color="neutral" variant="outline" @click="navigateTo('/plan')"/>
+      <UButton label="View All Tasks" color="neutral" variant="outline" @click="navigateTo('/tasks')"/>
     </div>
   </div>
 </template>

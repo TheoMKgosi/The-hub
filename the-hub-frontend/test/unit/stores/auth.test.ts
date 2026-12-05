@@ -34,10 +34,6 @@ vi.mock('../../../app/stores/decks', () => ({ useDeckStore: storeMocks.makeCompo
 vi.mock('../../../app/stores/cards', () => ({ useCardStore: storeMocks.makeComposable('card') }))
 vi.mock('../../../app/stores/income', () => ({ useIncomeStore: storeMocks.makeComposable('income') }))
 vi.mock('../../../app/stores/schedule', () => ({ useScheduleStore: storeMocks.makeComposable('schedule') }))
-vi.mock('../../../app/stores/finance', () => ({
-  useBudgetStore: storeMocks.makeComposable('budget'),
-  useCategoryStore: storeMocks.makeComposable('category')
-}))
 vi.mock('../../../app/stores/financialGoal', () => ({ useFinancialGoalStore: storeMocks.makeComposable('financialGoal') }))
 vi.mock('../../../app/stores/themes', () => ({ useThemeStore: storeMocks.makeComposable('theme') }))
 

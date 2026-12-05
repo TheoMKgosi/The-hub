@@ -67,7 +67,7 @@ onMounted(() => {
   if (topicStore.topics.length === 0) {
     topicStore.fetchTopics()
   }
-  if (tagStore.tags.length === 0) {
+  if (!tagStore.fetched) {
     tagStore.fetchTags()
   }
 })

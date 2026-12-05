@@ -9,6 +9,7 @@ import (
 	"github.com/TheoMKgosi/The-hub/internal/models"
 	"github.com/gin-gonic/gin"
 	"github.com/google/uuid"
+	"gorm.io/gorm"
 )
 
 // Goal handlers
@@ -82,7 +83,9 @@ func GetGoal(c *gin.Context) {
 	config.Logger.Sugar().Infof("Fetching goal ID: %s for user ID: %s", goalID, userIDUUID)
 
 	var goal models.Goal
-	if err := config.GetDB().Preload("Tasks").Where("id = ? AND user_id = ?", goalID, userIDUUID).First(&goal).Error; err != nil {
+	if err := config.GetDB().Preload("Tasks", func(db *gorm.DB) *gorm.DB {
+		return db.Order("tasks.order_index ASC, tasks.created_at ASC")
+	}).Where("id = ? AND user_id = ?", goalID, userIDUUID).First(&goal).Error; err != nil {
 		config.Logger.Sugar().Errorf("Goal ID %s not found for user %s: %v", goalID, userIDUUID, err)
 		c.JSON(http.StatusNotFound, gin.H{
 			"error": "Goal not found",
@@ -456,6 +459,7 @@ type UpdateGoalTaskRequest struct {
 	Priority    *int       `json:"priority"`
 	Status      string     `json:"status"`
 	DueDate     *time.Time `json:"due_date"`
+	OrderIndex  *int       `json:"order"`
 }
 
 // UpdateGoalTask updates a specific task within a goal
@@ -529,6 +533,9 @@ func UpdateGoalTask(c *gin.Context) {
 	}
 	if input.DueDate != nil {
 		updates["due_date"] = *input.DueDate
+	}
+	if input.OrderIndex != nil {
+		updates["order_index"] = *input.OrderIndex
 	}
 
 	if len(updates) == 0 {

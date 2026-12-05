@@ -83,15 +83,15 @@ export function useTaskShortcuts() {
     taskStore.editTask({ task_id: target.task_id, status: newStatus })
   }
 
-  /** Open the edit modal for a task. The plan page owns the modal, so when
-   * already on /plan we dispatch an event; otherwise navigate there first
+  /** Open the edit modal for a task. The tasks page owns the modal, so when
+   * already on /tasks we dispatch an event; otherwise navigate there first
    * and hand over the pending task id. */
   const openEdit = (taskId: string) => {
-    if (route.path === '/plan') {
+    if (route.path === '/tasks') {
       window.dispatchEvent(new CustomEvent('shortcut:edit-task', { detail: { task_id: taskId } }))
     } else {
       pendingEditTaskId.value = taskId
-      navigateTo('/plan')
+      navigateTo('/tasks')
     }
   }
 
@@ -141,11 +141,11 @@ export function useTaskShortcuts() {
   }
 
   const newTask = () => {
-    if (route.path === '/plan') {
+    if (route.path === '/tasks') {
       window.dispatchEvent(new CustomEvent('command:new-task'))
     } else {
       pendingNewTask.value = true
-      navigateTo('/plan')
+      navigateTo('/tasks')
     }
   }
 

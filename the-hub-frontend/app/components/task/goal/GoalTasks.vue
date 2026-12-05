@@ -140,6 +140,25 @@ const toggleComplete = async (task: Task) => {
   }
 }
 
+const moveTask = async (index: number, direction: -1 | 1) => {
+  const target = index + direction
+  if (target < 0 || target >= tasks.value.length) return
+
+  const newTasks = [...tasks.value]
+    ;[newTasks[index], newTasks[target]] = [newTasks[target], newTasks[index]]
+
+  try {
+    await goalStore.reorderGoalTasks(
+      props.goalId,
+      newTasks.map((t, i) => ({ task_id: t.task_id, order: i }))
+    )
+    tasks.value = newTasks.map((t, i) => ({ ...t, order: i }))
+  } catch (err) {
+    // Store already rolled back and toasted
+    console.error('Failed to reorder goal tasks:', err)
+  }
+}
+
 const confirmDelete = (taskId: string) => {
   showDeleteConfirm.value = taskId
 }
@@ -195,7 +214,7 @@ onMounted(() => {
           Tasks ({{ tasks.length }})
         </h2>
 
-        <div v-for="task in tasks" :key="task.task_id"
+        <div v-for="(task, idx) in tasks" :key="task.task_id"
           class="bg-surface-light/10 dark:bg-surface-dark/10  border-surface-light/20 dark:border-surface-dark/20 hover:border-surface-light/30 dark:hover:border-surface-dark/30 transition-colors">
           <div v-if="showDeleteConfirm === task.task_id"
             class="bg-red-50/50 dark:bg-red-900/20 rounded-lg p-4 border border-red-200/50 dark:border-red-800/50">
@@ -251,6 +270,14 @@ onMounted(() => {
             </div>
 
             <div class="flex items-center gap-1">
+              <UButton @click="moveTask(idx, -1)" variant="outline" size="sm"
+                class="p-1.5 hover:bg-surface-light/30 dark:hover:bg-surface-dark/30" label="Move task up"
+                icon="i-lucide-chevron-up" :disabled="idx === 0" />
+
+              <UButton @click="moveTask(idx, 1)" variant="outline" size="sm"
+                class="p-1.5 hover:bg-surface-light/30 dark:hover:bg-surface-dark/30" label="Move task down"
+                icon="i-lucide-chevron-down" :disabled="idx === tasks.length - 1" />
+
               <UButton @click="editTask(task)" variant="outline" size="sm"
                 class="p-1.5 hover:bg-surface-light/30 dark:hover:bg-surface-dark/30" label="Edit task"
                 icon="i-lucide-square-pen" />

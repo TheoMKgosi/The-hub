@@ -111,58 +111,6 @@ const visibleTasks = computed(() => {
   return backlogView.value ? filteredTasks.value : themeStore.filterTasksByTheme(filteredTasks.value)
 })
 
-const tasks = computed(() => {
-  return filteredTasks.value.map((task: Task) => {
-    const startTime = task.start_time ? new Date(task.start_time) : null
-    let endTime = null
-
-    if (startTime) {
-      const durationMinutes = task.time_estimate_minutes || 60
-      endTime = new Date(startTime.getTime() + durationMinutes * 60000)
-    }
-
-    return {
-      task_id: task.task_id,
-      title: task.title,
-      start_time: startTime,
-      end_time: endTime
-    }
-  })
-})
-
-
-const today = computed(() => new Date())
-const tomorrow = computed(() => {
-  const date = new Date()
-  date.setDate(date.getDate() + 1)
-  return date
-})
-
-// Helper function to compare dates (ignoring time)
-const isSameDay = (date1: Date | null, date2: Date | null): boolean => {
-  if (!date1 || !date2) return false
-  return date1.getFullYear() === date2.getFullYear() &&
-    date1.getMonth() === date2.getMonth() &&
-    date1.getDate() === date2.getDate()
-}
-
-// Filter tasks by date (only include scheduled tasks for that specific day)
-const todayTasks = computed(() => {
-  return tasks.value.filter(task =>
-    task.start_time && isSameDay(task.start_time, today.value)
-  )
-})
-
-const tomorrowTasks = computed(() => {
-  return tasks.value.filter(task =>
-    task.start_time && isSameDay(task.start_time, tomorrow.value)
-  )
-})
-
-const viewMode = ref<'list' | 'planning'>('list')
-const toggleViewMode = () => {
-  viewMode.value = viewMode.value === 'list' ? 'planning' : 'list'
-}
 // Backlog view swaps the main list between active tasks and the backlog
 const backlogView = ref(false)
 const toggleBacklogView = () => {
@@ -172,7 +120,7 @@ const showThemeManager = ref(false)
 
 let selectedTab = ref('Tasks')
 const selectingTab = (val: string) => selectedTab.value = val
-const tabs = ['Tasks', 'Goals']
+const tabs = ['Tasks', 'Goals', 'Calendar', 'Log']
 const tri_modal = ['Planning', 'Execute', 'Analysis']
 
 // Modal state for editing
@@ -319,7 +267,6 @@ const applyAISelected = async () => {
             :filters="filters"
             :active-filter-count="activeFilterCount"
             :has-active-filters="hasActiveFilters"
-            :view-mode="viewMode"
             :backlog-view="backlogView"
             :ai-loading="taskAiLoading"
             :status-items="statusItems"
@@ -327,7 +274,6 @@ const applyAISelected = async () => {
             :goal-items="goalItems"
             @update:filters="handleUpdateFilters"
             @clear-filters="clearFilters"
-            @toggle-view="toggleViewMode"
             @toggle-backlog="toggleBacklogView"
             @run-ai-check="handleAICheck"
             @open-themes="showThemeManager = true"
@@ -354,19 +300,16 @@ const applyAISelected = async () => {
                   @moveUp="handleMoveUp" @moveDown="handleMoveDown" />
               </slot>
             </div>
-
-            <div v-if="viewMode === 'planning'" class="layout-calendar-slot flex basis-2/3 ml-2 grow">
-              <slot name="calendar-slot" class="flex w-full">
-                <DateSlots class="grow basis-1/2 max-h-170 overflow-y-auto custom-scrollbar" label="Today" :date="today"
-                  :tasks="todayTasks" />
-                <DateSlots class="grow basis-1/2 max-h-170 overflow-y-auto custom-scrollbar" label="Tomorrow"
-                  :date="tomorrow" :tasks="tomorrowTasks" />
-              </slot>
-            </div>
           </div>
         </template>
         <template #Goals>
           <Goals />
+        </template>
+        <template #Calendar>
+          <LazyCalendarBoard />
+        </template>
+        <template #Log>
+          <ActivityLog />
         </template>
       </Tabs>
     </div>

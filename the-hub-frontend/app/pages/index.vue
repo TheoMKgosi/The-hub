@@ -126,7 +126,7 @@ onMounted(() => {
           </div>
 
           <!-- CTA -->
-          <UButton label="Get Started" @click="navigateToApp"/>
+          <UButton label="Get Started" @click="navigateToApp" />
         </div>
       </div>
     </nav>
@@ -170,7 +170,7 @@ onMounted(() => {
             <p class="text-lg text-text-light/70 dark:text-text-dark/70 max-w-xl mx-auto lg:mx-0 mb-8 leading-relaxed"
               :class="heroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
               style="transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.3s">
-              The all-in-one productivity platform for individuals. Master your tasks, manage your finances, and
+              The all-in-one productivity platform for individuals. Master your tasks and
               accelerate your learning with intelligent tools designed for modern life.
             </p>
 
@@ -178,7 +178,7 @@ onMounted(() => {
             <div class="flex flex-col sm:flex-row items-center gap-4 justify-center lg:justify-start"
               :class="heroVisible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-4'"
               style="transition: all 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.4s">
-              <UButton  label="Get Started Free" size="lg" @click="navigateToApp"
+              <UButton label="Get Started Free" size="lg" @click="navigateToApp"
                 class="w-full sm:w-auto transform hover:scale-105 transition-all duration-200 shadow-lg shadow-primary/25" />
             </div>
 
@@ -212,23 +212,6 @@ onMounted(() => {
                     </div>
                     <div class="iso-card-face iso-card-side" />
                     <div class="iso-card-face iso-card-top" />
-                  </div>
-                </div>
-
-                <!-- Finance Dashboard -->
-                <div class="iso-element iso-finance floating" style="animation-delay: 0.5s;">
-                  <div class="iso-card bg-secondary/10">
-                    <div class="iso-card-face iso-card-front p-4">
-                      <div class="text-xs font-bold text-secondary mb-2">$12,450</div>
-                      <div class="flex items-end gap-1 h-12">
-                        <div class="w-3 bg-secondary/40 rounded-t" style="height: 40%;" />
-                        <div class="w-3 bg-secondary/60 rounded-t" style="height: 70%;" />
-                        <div class="w-3 bg-secondary/80 rounded-t" style="height: 55%;" />
-                        <div class="w-3 bg-secondary rounded-t" style="height: 90%;" />
-                      </div>
-                    </div>
-                    <div class="iso-card-face iso-card-side bg-secondary/20" />
-                    <div class="iso-card-face iso-card-top bg-secondary/30" />
                   </div>
                 </div>
 
@@ -344,8 +327,8 @@ onMounted(() => {
           <!-- Description -->
           <p class="text-lg text-text-light/70 dark:text-text-dark/70 max-w-2xl mx-auto leading-relaxed">
             Project Life Ledger brings together everything you need to stay organized and productive.
-            Whether you're managing daily tasks, tracking your finances, or mastering new skills,
-            our unified platform adapts to your workflow and helps you achieve your goals.
+            Whether you're managing daily tasks or mastering new skills, our unified platform adapts to your workflow
+            and helps you achieve your goals.
           </p>
 
           <!-- Decorative Element -->
@@ -485,7 +468,7 @@ onMounted(() => {
         <p class="text-lg text-text-light/70 dark:text-text-dark/70 mb-8 max-w-xl mx-auto">
           Join thousands of individuals who have transformed their productivity with Project Life Ledger.
         </p>
-        <UButton  label="Start Your Journey" size="lg" @click="navigateToApp"
+        <UButton label="Start Your Journey" size="lg" @click="navigateToApp"
           class="transform hover:scale-105 transition-all duration-200 shadow-lg shadow-primary/25" />
       </div>
     </section>

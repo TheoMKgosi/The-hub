@@ -19,15 +19,31 @@ export interface TagResponse {
 export const useTagStore = defineStore('tag', () => {
   const tags = ref<Tag[]>([])
   const loading = ref(false)
+  // True once a fetch has completed successfully — even when the result is
+  // empty — so mount guards don't refetch on every mount for accounts with
+  // no tags.
+  const fetched = ref(false)
   const fetchError = ref<Error | null>(null)
   const toast  = useToast()
 
-  async function fetchTags() {
-    const { $api } = useNuxtApp()
-    loading.value = true
-    const fetchedTags = await $api<TagResponse>('tags')
-    if (fetchedTags) tags.value = fetchedTags.tags
-    loading.value = false
+  // In-flight guard: concurrent callers share a single request.
+  let fetchPromise: Promise<void> | null = null
+
+  function fetchTags() {
+    if (fetchPromise) return fetchPromise
+    fetchPromise = (async () => {
+      const { $api } = useNuxtApp()
+      loading.value = true
+      try {
+        const fetchedTags = await $api<TagResponse>('tags')
+        if (fetchedTags) tags.value = fetchedTags.tags
+        fetched.value = true
+      } finally {
+        loading.value = false
+        fetchPromise = null
+      }
+    })()
+    return fetchPromise
   }
 
 
@@ -125,11 +141,13 @@ export const useTagStore = defineStore('tag', () => {
 
   function reset() {
     tags.value = []
+    fetched.value = false
   }
 
   return {
     tags,
     loading,
+    fetched,
     fetchError,
     fetchTags,
     editTag,

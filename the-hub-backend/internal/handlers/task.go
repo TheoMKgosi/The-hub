@@ -73,11 +73,42 @@ func GetTask(c *gin.Context) {
 // @Accept       json
 // @Produce      json
 // @Security     BearerAuth
+// @Param        order_by  query     string  false  "Order by field (order_index, priority, due_date, created_at, title, status)"  default(order_index)
+// @Param        sort      query     string  false  "Sort direction (asc, desc)"  default(asc)
 // @Success      200  {object}  map[string][]models.Task
 // @Failure      400  {object}  map[string]string
 // @Failure      401  {object}  map[string]string
 // @Failure      500  {object}  map[string]string
 // @Router       /tasks [get]
+// validTaskSortFields lists the order_by query values allowed for GetTasks.
+// Only these columns may appear in the SQL ORDER BY clause.
+var validTaskSortFields = map[string]bool{
+	"order_index": true,
+	"priority":    true,
+	"due_date":    true,
+	"created_at":  true,
+	"title":       true,
+	"status":      true,
+}
+
+// ResolveTaskSorting validates the order_by and sort query params for GetTasks
+// and returns the DB column and direction to sort by. Invalid values are rejected
+// so user input never reaches the SQL ORDER BY clause unfiltered.
+func ResolveTaskSorting(orderBy, sortDir string) (column string, direction string, ok bool) {
+	if !validTaskSortFields[orderBy] {
+		return "", "", false
+	}
+	if sortDir != "asc" && sortDir != "desc" {
+		return "", "", false
+	}
+	// Postgres puts NULLs first on DESC, but tasks without a priority
+	// should rank last, not first.
+	if orderBy == "priority" && sortDir == "desc" {
+		return orderBy, sortDir + " NULLS LAST", true
+	}
+	return orderBy, sortDir, true
+}
+
 func GetTasks(c *gin.Context) {
 	var tasks []models.Task
 	userID, exist := c.Get("userID")
@@ -94,10 +125,26 @@ func GetTasks(c *gin.Context) {
 		return
 	}
 
-	// Build query
-	query := config.GetDB().Where("user_id = ? AND parent_task_id IS NULL", userIDUUID)
+	// Get query parameters for ordering (default: manual order)
+	orderBy := c.DefaultQuery("order_by", "order_index")
+	sortDir := c.DefaultQuery("sort", "asc")
 
-	if err := query.Preload("Subtasks").Find(&tasks).Error; err != nil {
+	sortColumn, sortDirection, valid := ResolveTaskSorting(orderBy, sortDir)
+	if !valid {
+		config.Logger.Sugar().Warnf("Invalid task sorting params: order_by=%s sort=%s", orderBy, sortDir)
+		c.JSON(http.StatusBadRequest, gin.H{"error": "Invalid order_by or sort parameter. Use 'asc' or 'desc'"})
+		return
+	}
+
+	// Secondary id sort keeps results deterministic when the sort column has ties
+	orderClause := sortColumn + " " + sortDirection + ", id ASC"
+
+	// Build query
+	query := config.GetDB().Where("user_id = ? AND parent_task_id IS NULL", userIDUUID).Order(orderClause)
+
+	if err := query.Preload("Subtasks", func(db *gorm.DB) *gorm.DB {
+		return db.Order("order_index ASC, created_at ASC")
+	}).Find(&tasks).Error; err != nil {
 		config.Logger.Sugar().Errorf("Error fetching tasks for user %s: %v", userIDUUID, err)
 		c.JSON(http.StatusInternalServerError, gin.H{"error": "Could not fetch tasks"})
 		return

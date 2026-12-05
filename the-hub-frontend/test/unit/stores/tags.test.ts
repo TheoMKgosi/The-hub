@@ -44,6 +44,25 @@ describe('useTagStore', () => {
       expect(store.tags).toEqual([tag(1)])
       expect(store.loading).toBe(false)
     })
+
+    it('marks fetched even when the account has no tags (no refetch loop)', async () => {
+      const store = useTagStore()
+      apiMock.mockResolvedValue({ tags: [] })
+
+      await store.fetchTags()
+
+      expect(store.fetched).toBe(true)
+      expect(store.tags).toEqual([])
+    })
+
+    it('dedupes concurrent fetches into a single API request', async () => {
+      const store = useTagStore()
+      apiMock.mockResolvedValue({ tags: [tag(1)] })
+
+      await Promise.all([store.fetchTags(), store.fetchTags(), store.fetchTags()])
+
+      expect(apiMock).toHaveBeenCalledTimes(1)
+    })
   })
 
   describe('submitForm', () => {
@@ -151,5 +170,16 @@ describe('useTagStore', () => {
     store.reset()
 
     expect(store.tags).toHaveLength(0)
+  })
+
+  it('reset clears the fetched flag so the next mount refetches', async () => {
+    const store = useTagStore()
+    apiMock.mockResolvedValue({ tags: [tag(1)] })
+    await store.fetchTags()
+    expect(store.fetched).toBe(true)
+
+    store.reset()
+
+    expect(store.fetched).toBe(false)
   })
 })

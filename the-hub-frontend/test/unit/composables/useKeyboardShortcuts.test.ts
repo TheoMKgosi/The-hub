@@ -84,7 +84,7 @@ describe('useKeyboardShortcuts', () => {
     const { shortcuts } = useKeyboardShortcuts()
 
     findShortcut(shortcuts, '2', true)!.action()
-    expect(router.push).toHaveBeenCalledWith('/plan')
+    expect(router.push).toHaveBeenCalledWith('/tasks')
   })
 
   it('opens and closes the help modal', () => {
