@@ -7,7 +7,7 @@ A robust Go-based REST API backend for The Hub productivity application, built w
 - **RESTful API**: Clean, well-documented REST endpoints
 - **JWT Authentication**: Secure token-based authentication system
 - **PostgreSQL/SQLite**: Flexible database support for development and production
-- **Comprehensive Models**: Task, Goal, Finance, Learning, and User management
+- **Comprehensive Models**: Task, Goal, Learning, and User management
 - **AI-Powered Scheduling**: Intelligent task scheduling using OpenRouter AI
 - **Natural Language Processing**: Parse tasks from natural language input
 - **Swagger Documentation**: Interactive API documentation at `/swagger/index.html`
@@ -202,13 +202,6 @@ http://localhost:8080/swagger/index.html
 - `GET /api/v1/decks/{id}/cards` - Get cards in deck
 - `POST /api/v1/cards` - Create new flashcard
 - `GET /api/v1/decks/{id}/review` - Get cards for review
-
-#### Finance Management
-- `GET /api/v1/transactions` - List transactions
-- `POST /api/v1/transactions` - Create transaction
-- `GET /api/v1/budgets` - List budgets
-- `POST /api/v1/budgets` - Create budget
-- `GET /api/v1/income` - List income sources
 
 #### Time Management
 - `GET /api/v1/schedule` - Get user schedule

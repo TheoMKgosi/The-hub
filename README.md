@@ -27,13 +27,6 @@ Our mission is to create an intelligent productivity ecosystem that adapts to yo
 - **Knowledge Base**: Personal wiki for notes, documentation, and reference materials
 - **Study Sessions**: Timed study sessions with progress tracking and performance metrics
 
-### Comprehensive Finance Management
-- **Expense Tracking**: Categorize and monitor spending patterns with smart categorization
-- **Budget Planning**: Create budgets with intelligent alerts and spending predictions
-- **Income Management**: Track multiple income sources with projections and analytics
-- **Financial Goals**: Set savings targets with progress visualization and milestone tracking
-- **Transaction Analytics**: Detailed spending analysis with trends and insights
-
 ### Security & Privacy
 - **End-to-End Encryption**: Secure data transmission and storage
 - **Privacy-First Design**: Your data belongs to you, with transparent data handling
