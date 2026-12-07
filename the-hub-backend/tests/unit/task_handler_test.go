@@ -7,6 +7,46 @@ import (
 	"github.com/TheoMKgosi/The-hub/internal/handlers"
 )
 
+func TestResolveTaskSorting(t *testing.T) {
+	tests := []struct {
+		name         string
+		orderBy      string
+		sortDir      string
+		expectOK     bool
+		expectedCol  string
+		expectedSort string
+	}{
+		{name: "default manual order", orderBy: "order_index", sortDir: "asc", expectOK: true, expectedCol: "order_index", expectedSort: "asc"},
+		{name: "manual order desc", orderBy: "order_index", sortDir: "desc", expectOK: true, expectedCol: "order_index", expectedSort: "desc"},
+		{name: "priority desc nulls last", orderBy: "priority", sortDir: "desc", expectOK: true, expectedCol: "priority", expectedSort: "desc NULLS LAST"},
+		{name: "priority asc", orderBy: "priority", sortDir: "asc", expectOK: true, expectedCol: "priority", expectedSort: "asc"},
+		{name: "due date asc", orderBy: "due_date", sortDir: "asc", expectOK: true, expectedCol: "due_date", expectedSort: "asc"},
+		{name: "created at desc", orderBy: "created_at", sortDir: "desc", expectOK: true, expectedCol: "created_at", expectedSort: "desc"},
+		{name: "title asc", orderBy: "title", sortDir: "asc", expectOK: true, expectedCol: "title", expectedSort: "asc"},
+		{name: "status desc", orderBy: "status", sortDir: "desc", expectOK: true, expectedCol: "status", expectedSort: "desc"},
+		{name: "invalid column rejected", orderBy: "user_id; DROP TABLE tasks", sortDir: "asc", expectOK: false},
+		{name: "empty column rejected", orderBy: "", sortDir: "asc", expectOK: false},
+		{name: "invalid direction rejected", orderBy: "order_index", sortDir: "up", expectOK: false},
+		{name: "empty direction rejected", orderBy: "due_date", sortDir: "", expectOK: false},
+	}
+
+	for _, tt := range tests {
+		t.Run(tt.name, func(t *testing.T) {
+			column, direction, ok := handlers.ResolveTaskSorting(tt.orderBy, tt.sortDir)
+
+			if ok != tt.expectOK {
+				t.Fatalf("ResolveTaskSorting(%q, %q) ok = %v, expected %v", tt.orderBy, tt.sortDir, ok, tt.expectOK)
+			}
+			if column != tt.expectedCol {
+				t.Errorf("ResolveTaskSorting(%q, %q) column = %q, expected %q", tt.orderBy, tt.sortDir, column, tt.expectedCol)
+			}
+			if direction != tt.expectedSort {
+				t.Errorf("ResolveTaskSorting(%q, %q) direction = %q, expected %q", tt.orderBy, tt.sortDir, direction, tt.expectedSort)
+			}
+		})
+	}
+}
+
 func TestParseNaturalLanguage(t *testing.T) {
 	tests := []struct {
 		name          string

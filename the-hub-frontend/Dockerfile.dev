@@ -1,11 +1,11 @@
-FROM oven/bun:1-alpine
+FROM oven/bun:1
 
 # RUN apk add --no-cache libc6-compat
 WORKDIR /src
 
 # Copy package files first to cache the 'bun install' step
 COPY package.json bun.lockb* ./
-RUN bun install
+RUN bun install --frozen-lockfile
 
 # Copy the rest of the project
 # COPY . .
